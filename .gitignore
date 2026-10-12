@@ -34,3 +34,8 @@ out/
 # OS
 .DS_Store
 Thumbs.db
+
+# Interview prep (personal notes, not for repo)
+interview-prep/
+
+cloud-advisor.code-workspace
