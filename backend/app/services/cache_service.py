@@ -38,7 +38,7 @@ class CacheService:
 
     Features:
     - Response caching by normalised question hash
-    - Per-IP sliding window rate limiting
+    - Per-IP rate limiting in fixed one-minute windows
     """
 
     def __init__(self, settings: Settings) -> None:
@@ -137,7 +137,7 @@ class CacheService:
     async def check_rate_limit(self, client_ip: str) -> tuple[bool, int]:
         """Check if a client IP has exceeded the rate limit.
 
-        Uses a sliding window counter in Redis.
+        Counts requests in fixed one-minute windows in Redis.
 
         Args:
             client_ip: The client's IP address.
